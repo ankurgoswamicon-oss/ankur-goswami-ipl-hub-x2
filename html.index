@@ -1,0 +1,511 @@
+# IPL Website – GitHub Ready Project Files 🏏
+
+## Project Structure
+
+```bash
+ipl-website/
+│
+├── public/
+│   └── index.html
+│
+├── src/
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── TeamCard.jsx
+│   │   ├── PointsTable.jsx
+│   │   └── StatsTable.jsx
+│   │
+│   ├── data/
+│   │   ├── teams.js
+│   │   └── stats.js
+│   │
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+│
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+---
+
+# package.json
+
+```json
+{
+  "name": "ipl-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.0",
+    "vite": "^5.0.0"
+  }
+}
+```
+
+---
+
+# vite.config.js
+
+```js
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+})
+```
+
+---
+
+# public/index.html
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IPL Website</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+---
+
+# src/main.jsx
+
+```jsx
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App'
+import './index.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+)
+```
+
+---
+
+# src/index.css
+
+```css
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #07111f;
+  color: white;
+}
+
+.container {
+  width: 90%;
+  margin: auto;
+}
+
+.navbar {
+  background: #0d1b2a;
+  padding: 20px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.team-card {
+  background: #10243d;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.team-card:hover {
+  transform: translateY(-5px);
+}
+
+.team-card img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin-top: 30px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  border: 1px solid #1f3b5b;
+  padding: 12px;
+  text-align: center;
+}
+
+.table th {
+  background: #123456;
+}
+```
+
+---
+
+# src/data/teams.js
+
+```js
+const teams = [
+  {
+    name: 'Chennai Super Kings',
+    logo: 'https://documents.iplt20.com/ipl/assets/images/teams/CSK.png'
+  },
+  {
+    name: 'Mumbai Indians',
+    logo: 'https://documents.iplt20.com/ipl/assets/images/teams/MI.png'
+  },
+  {
+    name: 'Royal Challengers Bengaluru',
+    logo: 'https://documents.iplt20.com/ipl/assets/images/teams/RCB.png'
+  },
+  {
+    name: 'Kolkata Knight Riders',
+    logo: 'https://documents.iplt20.com/ipl/assets/images/teams/KKR.png'
+  },
+  {
+    name: 'Sunrisers Hyderabad',
+    logo: 'https://documents.iplt20.com/ipl/assets/images/teams/SRH.png'
+  },
+  {
+    name: 'Delhi Capitals',
+    logo: 'https://documents.iplt20.com/ipl/assets/images/teams/DC.png'
+  },
+  {
+    name: 'Rajasthan Royals',
+    logo: 'https://documents.iplt20.com/ipl/assets/images/teams/RR.png'
+  },
+  {
+    name: 'Punjab Kings',
+    logo: 'https://documents.iplt20.com/ipl/assets/images/teams/PBKS.png'
+  },
+  {
+    name: 'Lucknow Super Giants',
+    logo: 'https://documents.iplt20.com/ipl/assets/images/teams/LSG.png'
+  },
+  {
+    name: 'Gujarat Titans',
+    logo: 'https://documents.iplt20.com/ipl/assets/images/teams/GT.png'
+  }
+]
+
+export default teams
+```
+
+---
+
+# src/data/stats.js
+
+```js
+export const pointsTable = [
+  {
+    team: 'GT',
+    matches: 14,
+    wins: 10,
+    losses: 4,
+    points: 20
+  },
+  {
+    team: 'CSK',
+    matches: 14,
+    wins: 9,
+    losses: 5,
+    points: 18
+  },
+  {
+    team: 'KKR',
+    matches: 14,
+    wins: 8,
+    losses: 6,
+    points: 16
+  }
+]
+
+export const playerStats = [
+  {
+    player: 'Virat Kohli',
+    runs: 741,
+    sixes: 38,
+    fours: 62,
+    strikeRate: 154.2,
+    wickets: 0,
+    catches: 12,
+    drops: 1
+  },
+  {
+    player: 'Jasprit Bumrah',
+    runs: 12,
+    sixes: 0,
+    fours: 1,
+    strikeRate: 90,
+    wickets: 27,
+    catches: 5,
+    drops: 0
+  }
+]
+```
+
+---
+
+# src/components/Navbar.jsx
+
+```jsx
+function Navbar() {
+  return (
+    <div className="navbar">
+      IPL 2026 Dashboard
+    </div>
+  )
+}
+
+export default Navbar
+```
+
+---
+
+# src/components/TeamCard.jsx
+
+```jsx
+function TeamCard({ team }) {
+  return (
+    <div className="team-card">
+      <img src={team.logo} alt={team.name} />
+      <h3>{team.name}</h3>
+    </div>
+  )
+}
+
+export default TeamCard
+```
+
+---
+
+# src/components/PointsTable.jsx
+
+```jsx
+import { pointsTable } from '../data/stats'
+
+function PointsTable() {
+  return (
+    <div className="table-container">
+      <h2>Points Table</h2>
+
+      <table className="table">
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>Matches</th>
+            <th>Wins</th>
+            <th>Losses</th>
+            <th>Points</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {pointsTable.map((team, index) => (
+            <tr key={index}>
+              <td>{team.team}</td>
+              <td>{team.matches}</td>
+              <td>{team.wins}</td>
+              <td>{team.losses}</td>
+              <td>{team.points}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+export default PointsTable
+```
+
+---
+
+# src/components/StatsTable.jsx
+
+```jsx
+import { playerStats } from '../data/stats'
+
+function StatsTable() {
+  return (
+    <div className="table-container">
+      <h2>Player Stats</h2>
+
+      <table className="table">
+        <thead>
+          <tr>
+            <th>Player</th>
+            <th>Runs</th>
+            <th>Sixes</th>
+            <th>Fours</th>
+            <th>Strike Rate</th>
+            <th>Wickets</th>
+            <th>Catches</th>
+            <th>Dropped Catches</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {playerStats.map((player, index) => (
+            <tr key={index}>
+              <td>{player.player}</td>
+              <td>{player.runs}</td>
+              <td>{player.sixes}</td>
+              <td>{player.fours}</td>
+              <td>{player.strikeRate}</td>
+              <td>{player.wickets}</td>
+              <td>{player.catches}</td>
+              <td>{player.drops}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+export default StatsTable
+```
+
+---
+
+# src/App.jsx
+
+```jsx
+import Navbar from './components/Navbar'
+import TeamCard from './components/TeamCard'
+import PointsTable from './components/PointsTable'
+import StatsTable from './components/StatsTable'
+import teams from './data/teams'
+
+function App() {
+  return (
+    <div>
+      <Navbar />
+
+      <div className="container">
+        <h1>IPL Teams</h1>
+
+        <div className="team-grid">
+          {teams.map((team, index) => (
+            <TeamCard key={index} team={team} />
+          ))}
+        </div>
+
+        <PointsTable />
+
+        <StatsTable />
+      </div>
+    </div>
+  )
+}
+
+export default App
+```
+
+---
+
+# README.md
+
+````md
+# IPL Website
+
+A modern IPL dashboard website built using React + Vite.
+
+## Features
+
+- All 10 IPL teams
+- Original team logos
+- Points table
+- Player stats
+- Responsive design
+
+## Installation
+
+```bash
+npm install
+````
+
+## Run Project
+
+```bash
+npm run dev
+```
+
+## Build Project
+
+```bash
+npm run build
+```
+
+## Deploy on Vercel
+
+1. Upload project to GitHub
+2. Go to Vercel
+3. Import repository
+4. Click Deploy
+
+````
+
+---
+
+# How To Upload On GitHub 🚀
+
+```bash
+git init
+git add .
+git commit -m "IPL Website"
+git branch -M main
+git remote add origin YOUR_GITHUB_REPO_LINK
+git push -u origin main
+````
+
+---
+
+# How To Run Locally
+
+```bash
+npm install
+npm run dev
+```
+
+Then open:
+
+```bash
+http://localhost:5173
+```
